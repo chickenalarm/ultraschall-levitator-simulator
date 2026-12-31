@@ -52,6 +52,7 @@ input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(
 input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--on)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--sun);border:3px solid var(--deep)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--sun);border:3px solid var(--deep)}
+.hint{font-size:14px;line-height:1.4;color:var(--soft)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .go{background:var(--sun);color:#0c3440;font-weight:700;flex:1 1 auto}
 .alt{background:var(--deep2)}
@@ -129,7 +130,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <fieldset><legend>Was soll schweben?</legend><div class="seg" id="mat"></div></fieldset>
     <div><label class="lab" for="d">Durchmesser <output id="do"></output></label><input type="range" id="d" min="1" max="8" step="0.5" value="3"></div>
     <div class="row"><button class="go" id="add">Einsetzen</button><button class="alt" id="clr">Leeren</button><button class="alt" id="rst">Zurücksetzen</button></div>
-    <div><label class="lab" for="v"><span>Spannung, also Lautstärke</span><output id="vo"></output></label><input type="range" id="v" min="0" max="24" step="0.5" value="10"></div>
+    <div><label class="lab" for="v"><span>Spannung, also Lautstärke</span><output id="vo"></output></label><input type="range" id="v" min="0" max="100" step="0.5" value="10"><p class="hint">Echte Schallgeber vertragen etwa 20 V. Mehr geht nur hier.</p></div>
     <div><label class="lab" for="f"><span>Frequenz, also Tonhöhe</span><output id="fo"></output></label><input type="range" id="f" min="20" max="60" step="1" value="40"></div>
     <div><div class="lab">Phase des oberen Senders <output id="po"></output></div><div class="row" style="margin-top:6px"><button class="hold" id="up">Heben</button><button class="hold" id="dn">Senken</button></div></div>
     <label class="sw" for="on">Oberer Sender an <input type="checkbox" id="on" checked></label>
@@ -157,7 +158,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   </div>
  </div>
  <div class="split">
-  <div><h2>Was schwebt, was fällt</h2><p class="lead">So viel Spannung braucht der Simulator mindestens. Es zählt vor allem die Dichte: Eine doppelt so dichte Kugel braucht doppelt so viel Kraft.</p><p class="lead" id="barnote"></p></div>
+  <div><h2>So viel Spannung ist nötig</h2><p class="lead">Gezeigt ist die kleinste Spannung, bei der es schwebt. Es zählt vor allem die Dichte: Eine doppelt so dichte Kugel braucht doppelt so viel Kraft.</p><p class="lead" id="barnote"></p></div>
   <div id="bars"></div>
  </div>
 </div></section>
@@ -166,7 +167,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
  <h2>Und in echt?</h2>
  <div><strong>10 Watt</strong><p>So wenig braucht der TinyLev der Universität Bristol. Er arbeitet mit günstigen Schallgebern bei 40 kHz und hält laut seinen Entwicklern Objekte über 2,2 g/cm³ und 4 mm Durchmesser: Wasser, Quarzglas, kleine Insekten, elektronische Bauteile. <a href="https://doi.org/10.1063/1.4989995">Fachartikel von 2017</a></p><p>Forscher nutzen das, um Tropfen zu untersuchen, ohne dass ein Gefäß sie berührt.</p></div>
  <div><strong>Unhörbar, nicht leise</strong><p>Menschen hören höchstens bis etwa 20 kHz. Trotzdem ist der Schall zwischen den Schalen extrem stark, hier im Simulator rund 155 Dezibel bei 10 V. Also nie das Ohr an den Spalt halten.</p><p>Hunde hören bis etwa 45 kHz und Katzen noch deutlich höher. Haustiere gehören bei einem echten Aufbau aus dem Zimmer.</p></div>
- <div><h3>Was dieser Simulator vereinfacht</h3><ul><li>Das Schallfeld wird aus 36 einzelnen Schallgebern berechnet, die Kraft nach der Gorkov-Formel für kleine Kugeln.</li><li>Die Welle läuft hier rund 50 000‑mal langsamer als in echt, die Kugeln etwa 6‑mal langsamer.</li><li>Dass ab etwa halber Wellenlänge Schluss ist und wann ein Tropfen platzt, sind vereinfachte Regeln.</li><li>Echte Schallgeber haben eine feste Frequenz. Den Regler gibt es nur hier.</li></ul></div>
+ <div><h3>Was dieser Simulator vereinfacht</h3><ul><li>Das Schallfeld wird aus 36 einzelnen Schallgebern berechnet, die Kraft nach der Gorkov-Formel für kleine Kugeln.</li><li>Die Welle läuft hier rund 50 000‑mal langsamer als in echt, die Kugeln etwa 6‑mal langsamer.</li><li>Dass ab etwa halber Wellenlänge Schluss ist und wann ein Tropfen platzt, sind vereinfachte Regeln.</li><li>Echte Schallgeber haben eine feste Frequenz und vertragen <a href="https://www.mouser.com/datasheet/3/76/1/MA40S4S.pdf">laut Datenblatt</a> etwa 20 V. Alles darüber ist ein Gedankenexperiment, denn so laute Luft folgt den einfachen Formeln nicht mehr genau.</li></ul></div>
 </div></section>
 
 <script>
@@ -226,6 +227,7 @@ function force(x,z){                                 // N je m³ Kugel
  return[v*(bil(F.Bx,x,z)+bil(F.Tx,x,z)+bil(F.rx,x,z)*cph-bil(F.ix,x,z)*sph),v*(bil(F.Bz,x,z)+bil(F.Tz,x,z)+bil(F.rz,x,z)*cph-bil(F.iz,x,z)*sph)]}
 const re=n=>S.V*(S.on?Tr[n]*cph-Ti[n]*sph+Br[n]:Br[n]),im=n=>S.V*(S.on?Tr[n]*sph+Ti[n]*cph+Bi[n]:Bi[n]);
 const amp=n=>Math.hypot(re(n),im(n));
+const VMAX=100,VREAL=20,ease=e=>Math.max(1,S.V/24)**e;   // ease: Anzeige wächst über 24 V langsamer als der Druck
 const at=(x,z)=>clamp(Math.round(z/H)+CZ,0,NZ-1)*NX+clamp(Math.round(x/H)+CX,0,NX-1);
 function ratio(b,z0=b.z,x=b.x){let m=-1e9;const l=lam();for(let z=z0-l/4;z<=z0+l/4;z+=.2)m=Math.max(m,force(x,z)[1]);return m*fit(b.d)/(MAT[b.m].rho*G)}
 function loud(x,z){let m=0;const l=lam()/4;for(let q=-l;q<=l;q+=H)m=Math.max(m,amp(at(x,z+q)));return m}
@@ -267,12 +269,13 @@ function step(dt){                                   // dt in Bildschirm-Sekunde
   const p=(m-D)/2,ux=dx/D,uz=dz/D;if(!a.held){a.x-=ux*p;a.z-=uz*p}if(!b.held){b.x+=ux*p;b.z+=uz*p}
   const v=(b.vx-a.vx)*ux+(b.vz-a.vz)*uz;if(v<0){a.vx+=ux*v/2;a.vz+=uz*v/2;b.vx-=ux*v/2;b.vz-=uz*v/2}}
 }
-const floats=b=>!b.held&&!b.life&&b.t>.7&&Math.abs(near(b.z)-b.z)<lam()*.4;
+const aside=b=>Math.abs(b.x)>3;                       // Nebenknoten neben der Mittelachse, vor allem bei hoher Spannung
+const floats=b=>!b.held&&!b.life&&b.t>.7&&S.on&&S.V>0&&(aside(b)||Math.abs(near(b.z)-b.z)<lam()*.4);
 
 /* ---------- Aufgaben ---------- */
 const TASK=[
  {id:'move',n:'Umsetzen',t:'Zieh eine Kugel aus ihrem Knoten und lass sie mindestens zwei Stockwerke weiter wieder schweben.',i:'<circle cx="12" cy="29" r="6"/><circle cx="28" cy="11" r="6"/><path d="M12 19c0-7 3-9 8-9M17 6l4 4-4 4"/>',go(){base();put(0,near(0)-.1,'styro',3)},ok:()=>S.balls.some(b=>floats(b)&&b.from!=null&&Math.abs(b.z-b.from)>lam()*.8)},
- {id:'chain',n:'Perlenkette',t:'Lass fünf Kugeln gleichzeitig schweben, jede in ihrem eigenen Knoten.',i:'<circle cx="20" cy="5" r="3"/><circle cx="20" cy="12.5" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="20" cy="27.5" r="3"/><circle cx="20" cy="35" r="3"/>',go(){base()},ok:()=>new Set(S.balls.filter(floats).map(b=>Math.round(near(b.z)*5))).size>=5},
+ {id:'chain',n:'Perlenkette',t:'Lass fünf Kugeln gleichzeitig schweben, jede in ihrem eigenen Knoten.',i:'<circle cx="20" cy="5" r="3"/><circle cx="20" cy="12.5" r="3"/><circle cx="20" cy="20" r="3"/><circle cx="20" cy="27.5" r="3"/><circle cx="20" cy="35" r="3"/>',go(){base()},ok:()=>new Set(S.balls.filter(floats).map(b=>aside(b)?Math.round(b.x)+'/'+Math.round(b.z):Math.round(near(b.z)*5))).size>=5},
  {id:'lift',n:'Aufzug',t:'Hebe eine Kugel um 8 mm, ohne sie anzufassen. Dafür gibt es die Phase.',i:'<circle cx="20" cy="28" r="7"/><path d="M20 17V4M14 10l6-6 6 6"/>',go(){base();put(0,near(-4)-.1,'styro',3)},ok:()=>S.balls.some(b=>floats(b)&&b.rest!=null&&b.z-b.rest>8)},
  {id:'drop',n:'Wasser in der Luft',t:'Lass einen Tropfen von mindestens 2 mm schweben. Wasser ist 40‑mal dichter als Styropor.',i:'<path d="M20 4c6 9 11 14 11 21a11 11 0 0 1-22 0C9 18 14 13 20 4z"/>',go(){base();S.V=4;S.mat='wasser';S.d=2.5;sync();put(0,near(0)-.1)},ok:()=>S.balls.some(b=>b.m==='wasser'&&b.d>=2&&floats(b))},
  {id:'big',n:'Dicker Brocken',t:'Bring eine Kugel mit 6 mm Durchmesser zum Schweben. Sie braucht höhere Stockwerke.',i:'<circle cx="20" cy="20" r="13"/><path d="M4 4h32M4 36h32"/>',go(){base();S.d=6;sync();put(0,near(0)-.1)},ok:()=>S.balls.some(b=>b.d>=6&&floats(b))},
@@ -293,12 +296,12 @@ function say(){
   if(b.held)s='Loslassen: Der nächste Druckknoten fängt '+(M.er==='er'?'ihn':'sie')+' ein, wenn der Schall stark genug ist.';
   else if(floats(b)){const r=ratio(b),off=near(b.z)-b.z;
    s=b.m==='wasser'&&b.flat>.75?w(`wird vom Schall platt gedrückt. Noch lauter, und ${M.er} zerplatzt.`):
-   w(`schwebt ${off>=.05?de(off)+' mm unter dem Druckknoten':'fast genau im Druckknoten'}. Der Schall könnte ${r>=10?'das '+Math.round(r)+'\u2011Fache':'das '+de(r)+'\u2011Fache'} ${M.er==='er'?'seines':'ihres'} Gewichts tragen.`)}
+   w(`schwebt ${aside(b)?'in einem Nebenknoten neben der Mitte':off>=.05?de(off)+' mm unter dem Druckknoten':'fast genau im Druckknoten'}. Der Schall könnte ${r>=10?'das '+Math.round(r).toLocaleString('de-DE')+'\u2011Fache':'das '+de(r)+'\u2011Fache'} ${M.er==='er'?'seines':'ihres'} Gewichts tragen.`)}
   else if(!S.V)s='Kein Strom, kein Schall, kein Halt.';
   else if(!S.on)s=w('fällt. Eine einzelne Welle läuft nur vorbei. Erst die Gegenwelle macht Knoten.');
   else if(fit(b.d)<.01)s=w(`ist zu groß: ${de(b.d)} mm sind mehr, als eine halbe Welle (${de(l/2)} mm) halten kann. Ein tieferer Ton hat längere Wellen.`);
   else{const r=ratio(b,0,0),need=S.V/Math.sqrt(Math.max(r,1e-6));
-   s=r<1?w(`ist zu schwer: Der Schall trägt nur ${Math.max(1,Math.round(r*100))} % ${M.er==='er'?'seines':'ihres'} Gewichts. `)+(need<=24?`Ab etwa ${de(Math.ceil(need*2)/2)} V klappt es.`:`Nötig wären ${Math.round(need)} V.`):b.floor?w(`liegt unten. Zieh ${M.er==='er'?'ihn':'sie'} in die Mitte, dort ist der Schall stark genug.`):w('sucht sich gerade einen Knoten.')}}
+   s=r<1?w(`ist zu schwer: Der Schall trägt nur ${Math.max(1,Math.round(r*100))} % ${M.er==='er'?'seines':'ihres'} Gewichts. `)+(need<=VMAX?`Ab etwa ${de(Math.ceil(need*2)/2)} V klappt es.`:`Nötig wären ${Math.round(need)} V.`):b.floor?w(`liegt unten. Zieh ${M.er==='er'?'ihn':'sie'} in die Mitte, dort ist der Schall stark genug.`):w('sucht sich gerade einen Knoten.')}}
  if($('say').textContent!==s)$('say').textContent=s;
  }
 
@@ -340,9 +343,9 @@ function ball(q,b,px,py,s){
  q.lineWidth=1.5;q.strokeStyle='#06222b';q.beginPath();q.ellipse(px,py,a,h,0,0,TAU);q.stroke();q.restore()}
 function arrow(q,x0,y0,x1,y1,w,head){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0),h=Math.min(head,L*.7);q.lineWidth=w;q.beginPath();q.moveTo(x0,y0);q.lineTo(x1-Math.cos(a)*h*.8,y1-Math.sin(a)*h*.8);q.stroke();q.beginPath();q.moveTo(x1,y1);q.lineTo(x1-Math.cos(a-.5)*h,y1-Math.sin(a-.5)*h);q.lineTo(x1-Math.cos(a+.5)*h,y1-Math.sin(a+.5)*h);q.fill()}
 function draw(){
- const co=Math.cos(wt),si=Math.sin(wt),d=img.data,wave=S.view==='wave',dim=S.view==='force'?.75:1;
+ const co=Math.cos(wt),si=Math.sin(wt),d=img.data,wave=S.view==='wave',ez=ease(.85),dim=S.view==='force'?.75:1;
  for(let j=0;j<NZ;j++){const o=(NZ-1-j)*NX;for(let i=0;i<NX;i++){const n=j*NX+i,r=re(n),m=im(n),p=(o+i)*4;let q,L;
-  if(wave){q=(256+256*clamp((r*co+m*si)/2300*edge[i],-1,1)|0)*3;L=LUT}else{q=(256*Math.min(1,Math.hypot(r,m)/2700*edge[i]*dim)|0)*3;L=LUA}
+  if(wave){q=(256+256*clamp((r*co+m*si)/(2300*ez)*edge[i],-1,1)|0)*3;L=LUT}else{q=(256*Math.min(1,Math.hypot(r,m)/(2700*ez)*edge[i]*dim)|0)*3;L=LUA}
   d[p]=L[q];d[p+1]=L[q+1];d[p+2]=L[q+2]}}
  ox.putImageData(img,0,0);
  x.fillStyle='#0c3440';x.fillRect(0,0,W,HH);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
@@ -352,7 +355,7 @@ function draw(){
  shell(1,'#b9a6ff','#7f6bd0');
  if(!S.on)x.globalAlpha=.35;shell(-1,'#ffd94a','#c99a12');x.globalAlpha=1;
  // Seitendiagramm: Druck auf der Mittelachse
- const ax0=W-pw/2-4,ps=(pw/2-6)/4600,cl=v=>clamp(v*ps,-pw/2+3,pw/2-3);
+ const ax0=W-pw/2-4,ps=(pw/2-6)/(4600*ease(.95)),cl=v=>clamp(v*ps,-pw/2+3,pw/2-3);
  x.strokeStyle='#ffffff55';x.lineWidth=1;x.setLineDash([3,4]);for(const n of nodes)if(Math.abs(n)<33){x.beginPath();x.moveTo(X(9),Y(n));x.lineTo(ax0+pw/2-6,Y(n));x.stroke()}x.setLineDash([]);
  const yt=Math.max(72,Y(35.5)),yb=Math.min(HH-8,Y(-38));x.save();x.beginPath();x.rect(ax0-pw/2,yt+8,pw+4,yb-yt-(S.on?44:25));x.clip();
  x.beginPath();for(let s=-1;s<=1;s+=2)for(let j=6;j<NZ-6;j++){const J=s<0?j:NZ-1-j;x.lineTo(ax0+s*cl(amp(J*NX+CX)),Y((J-CZ)*H))}x.fillStyle='#ffffff1c';x.fill();
@@ -369,9 +372,9 @@ function draw(){
 function lupe(){
  const [w,h]=size(zc),q=zx;q.clearRect(0,0,w,h);const b=sel&&S.balls.includes(sel)&&!sel.life?sel:S.balls.find(b=>!b.life);
  if(!b){q.fillStyle='#b4d3d3';q.font=font(15,400);q.textAlign='center';q.fillText('Noch nichts eingesetzt',w/2,h/2);return}
- const l=lam(),span=Math.max(l*.62,b.d*1.25),s=(h-24)/span,nd=near(b.z),mid=Math.abs(nd-b.z)<l*.3?nd:b.z,yy=z=>h/2-(z-mid)*s,lw=w*.46,cx=lw/2;
+ const l=lam(),span=Math.max(l*.62,b.d*1.25),s=(h-24)/span,nd=aside(b)?1e9:near(b.z),mid=Math.abs(nd-b.z)<l*.3?nd:b.z,yy=z=>h/2-(z-mid)*s,lw=w*.46,cx=lw/2;
  q.save();q.beginPath();q.roundRect(0,4,lw,h-8,8);q.clip();q.fillStyle='#0c3440';q.fillRect(0,0,lw,h);
- for(let p=0;p<h;p+=3){const z=mid+(h/2-p)/s,a=S.on?Math.min(1,bilAmp(b.x,z)/3600):0;q.fillStyle=`rgba(143,214,214,${a*.85})`;q.fillRect(0,p,lw,3)}
+ for(let p=0;p<h;p+=3){const z=mid+(h/2-p)/s,a=S.on?Math.min(1,bilAmp(b.x,z)/(3600*ease(.85))):0;q.fillStyle=`rgba(143,214,214,${a*.85})`;q.fillRect(0,p,lw,3)}
  if(nd<1e8){q.strokeStyle='#fff';q.lineWidth=1.5;q.setLineDash([5,4]);q.beginPath();q.moveTo(0,yy(nd));q.lineTo(lw,yy(nd));q.stroke();q.setLineDash([])}
  ball(q,b,cx,yy(b.z),s);q.restore();
  const wgt=MAT[b.m].rho*G,ft=fit(b.d),now=b.held?0:b.floor?0:force(b.x,b.z)[1]*ft/wgt,r=b.d/2*s,A=Math.min(h*.42,r+18);
@@ -404,10 +407,10 @@ function air(){
 
 function bars(){
  const l=lam(),on=S.on,V=S.V,p=[cph,sph];S.on=true;S.V=1;cph=1;sph=0;let m=0;for(let z=-l/2;z<=l/2;z+=.1)m=Math.max(m,force(0,z)[1]);S.on=on;S.V=V;[cph,sph]=p;
- const s=fit(S.d),max=48;
- $('barnote').textContent=`Gerechnet für ${de(S.d)} mm und ${S.f} kHz, so wie die Regler oben gerade stehen. Der Strich markiert die 24 V, bei denen hier Schluss ist.`;
- $('bars').innerHTML=Object.values(MAT).map(M=>{const v=s<.01?1/0:Math.sqrt(M.rho*G/(m*s)),no=v>24;
-  return`<div><div class="t"><span><b>${M.n}</b>, ${de(M.rho/1000,M.rho<100?3:M.rho%100?2:1)} g/cm³</span><span>${v===1/0?'zu groß':de(v)+' V'}${no&&v<1/0?', fällt':''}</span></div><div class="g ${no?'no':''}"><i style="width:${Math.min(100,v/max*100)}%"></i><u style="left:50%"></u></div></div>`}).join('')}
+ const s=fit(S.d);
+ $('barnote').textContent=`Gerechnet für ${de(S.d)} mm und ${S.f} kHz, so wie die Regler oben gerade stehen. Der Strich markiert 20 V: Mehr verträgt ein üblicher Schallgeber im Dauerbetrieb nicht. Der echte TinyLev hat doppelt so viele Schallgeber und schafft deshalb auch Quarzglas.`;
+ $('bars').innerHTML=Object.values(MAT).map(M=>{const v=s<.01?1/0:Math.sqrt(M.rho*G/(m*s)),no=v>VREAL;
+  return`<div><div class="t"><span><b>${M.n}</b>, ${de(M.rho/1000,M.rho<100?3:M.rho%100?2:1)} g/cm³</span><span>${v===1/0?'zu groß':v>VMAX?'über 100 V, fällt':de(v)+' V'+(no?', über der Grenze':'')}</span></div><div class="g ${no?'no':''}"><i style="width:${Math.min(100,v/VMAX*100)}%"></i><u style="left:${VREAL/VMAX*100}%"></u></div></div>`}).join('')}
 
 /* ---------- Bedienung ---------- */
 $('mat').innerHTML=Object.entries(MAT).map(([k,m])=>`<label><input type="radio" name="m" id="m-${k}" value="${k}"><span><i style="background:${m.col}"></i>${m.n}</span></label>`).join('');
